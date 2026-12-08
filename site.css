@@ -225,6 +225,16 @@ mark.todo {
 .band--two .runin { margin-top: 1.25rem; }
 .band--areas { border-top: 2px solid var(--ink); }
 
+/* photographs */
+.band-img { margin: 0; padding: 0 var(--gutter); }
+.band-img img { width: 100%; border: 2px solid var(--ink); }
+.band-img--side { padding: 0; align-self: center; }
+.band--props { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; }
+.band--props .runin { columns: 1; max-width: none; }
+.svc--big li a { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; }
+.svc--big li a img { width: 100%; border: 2px solid var(--ink); }
+.svc--big .svc__text { display: block; }
+
 /* lists */
 .runin { margin-top: 2rem; columns: 2; column-gap: var(--gutter); max-width: 70ch; font-size: 1.05rem; }
 .runin li { padding: 10px 0; border-top: 1px solid var(--galv); break-inside: avoid; }
@@ -314,6 +324,8 @@ mark.todo {
 }
 @media (max-width: 900px) {
   .svc { grid-template-columns: 1fr; }
+  .band--props { grid-template-columns: 1fr; }
+  .svc--big li a { grid-template-columns: 1fr; gap: 12px; }
   .why__cols { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; }
   .band--two { grid-template-columns: 1fr; }
