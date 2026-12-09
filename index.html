@@ -13,11 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="site.css?v=9" />
+<link rel="stylesheet" href="site.css?v=10" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["GeneralContractor", "LocalBusiness"], "name": "Commercial Facility Services LLC", "url": "https://www.commercialfacilitysrvs.com/", "image": "https://www.commercialfacilitysrvs.com/images/owner_headshot.jpg", "address": {"@type": "PostalAddress", "streetAddress": "1310 Egypt Rd, Unit 2", "addressLocality": "Oaks", "addressRegion": "PA", "postalCode": "19456", "addressCountry": "US"}, "areaServed": [{"@type": "State", "name": "Pennsylvania"}, {"@type": "State", "name": "New Jersey"}, {"@type": "State", "name": "Delaware"}], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "email": "sconnollycommfacilitysrvs@gmail.com", "telephone": "(610) 216-9649"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a commercial facility maintenance company do?", "acceptedAnswer": {"@type": "Answer", "text": "We keep commercial buildings running: electrical, HVAC, plumbing, roofing, doors, security and general repairs, under one contract with one point of contact. Property managers use us for the work their in-house maintenance team cannot cover."}}, {"@type": "Question", "name": "Do you offer 24-hour emergency commercial repair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are open 24 hours and dispatch from Oaks, PA to Pennsylvania, New Jersey and Delaware. There is a cost for after-hours response, and we tell you what it is before we leave."}}, {"@type": "Question", "name": "What don't you do?", "acceptedAnswer": {"@type": "Answer", "text": "Landscaping, snow plowing, janitorial and porter services. Keep your current people for those."}}, {"@type": "Question", "name": "Who will I deal with?", "acceptedAnswer": {"@type": "Answer", "text": "The owner, or someone sitting next to him. No call center, no account manager, no ticket queue."}}]}</script>
 <script defer src="js/home.js"></script>
 <script defer src="js/map.js"></script>
+<script defer src="js/explode.js"></script>
 </head>
 <body>
 <p class="preview-bar">Preview build, not the live site. Outlined items are facts the owner still has to supply.</p>
@@ -85,37 +86,18 @@
   </div>
 </section>
 
-<section class="trades-scroll" id="services" aria-labelledby="services-h" data-trades>
-  <h2 id="services-h">What we do</h2>
-  <p class="band__lede">Every trade under one contract. You don't manage six vendors; you call one.</p>
-  <div class="trades-scroll__grid">
-    <ol class="trades-scroll__list">
-      <li data-trade="electrical" class="is-on">
-        <a href="services/electrical/"><h3>Commercial electrical</h3><p>Service and panel upgrades, underground and above-ground, utility installations and upgrades, lighting: interior, exterior, parking lot, LED retrofits.</p></a>
-        <img class="trades-scroll__thumb" src="images/electrical-panel.jpg?h=ac5d1292" width="1344" height="756" alt="Gloved hands and a clamp meter at an open three-phase electrical panel" loading="lazy" />
-      </li><li data-trade="hvac-mechanical">
-        <a href="services/hvac-mechanical/"><h3>HVAC, mechanical and refrigeration</h3><p>Rooftop units and split systems: repair and replacement, boilers, chillers and hydronic systems, walk-in coolers, freezers and restaurant refrigeration.</p></a>
-        <img class="trades-scroll__thumb" src="images/rooftop-hvac.jpg?h=fc9ba601" width="1344" height="756" alt="Packaged rooftop HVAC units on a flat commercial roof, one with its service panel open" loading="lazy" />
-      </li><li data-trade="plumbing">
-        <a href="services/plumbing/"><h3>Commercial plumbing</h3><p>Water heaters and boilers, drain and sewer cleaning, video inspection, backflow devices.</p></a>
-        <img class="trades-scroll__thumb" src="images/mechanical-room.jpg?h=182ee77a" width="1344" height="756" alt="Boiler, water heaters and insulated piping in a commercial mechanical room" loading="lazy" />
-      </li><li data-trade="security-life-safety">
-        <a href="services/security-life-safety/"><h3>Security and life safety</h3><p>CCTV camera systems and video storage, access control: card, fob, keypad and mobile, structured wiring and low-voltage.</p></a>
-        <img class="trades-scroll__thumb" src="images/access-control-vestibule.jpg?h=aa64b85f" width="1344" height="756" alt="Apartment building entrance with a card-reader access-control panel and a dome camera" loading="lazy" />
-      </li><li data-trade="roofing-exterior">
-        <a href="services/roofing-exterior/"><h3>Roofing and exterior</h3><p>Emergency leak repair, flat roof coating and restoration, EPDM, TPO and modified bitumen repair and replacement.</p></a>
-        <img class="trades-scroll__thumb" src="images/roof-coating.jpg?h=41a65b04" width="1344" height="756" alt="Flat commercial roof half recoated in white, roller and bucket at the dividing line" loading="lazy" />
-      </li><li data-trade="commercial-door-repair">
-        <a href="services/commercial-door-repair/"><h3>Overhead and commercial doors</h3><p>Overhead and sectional door repair and replacement, loading dock doors and levelers, storefront and aluminum door repair.</p></a>
-        <img class="trades-scroll__thumb" src="images/loading-dock-doors.jpg?h=d3494918" width="1344" height="756" alt="Four overhead loading-dock doors on a warehouse, one raised" loading="lazy" />
-      </li><li data-trade="general-contracting">
-        <a href="services/general-contracting/"><h3>General contracting and build-outs</h3><p>Tenant and office build-outs, emergency renovation after fire, water or vehicle damage, remediation and restoration.</p></a>
-        <img class="trades-scroll__thumb" src="images/office-buildout.jpg?h=112db27b" width="1344" height="756" alt="Office tenant build-out in progress with new framing and drywall" loading="lazy" />
-      </li>
-    </ol>
-    <div class="trades-scroll__stage"><div class="trades-scroll__media"><img data-slide="electrical" class="is-on" src="images/electrical-panel.jpg?h=ac5d1292" width="1344" height="756" alt="Gloved hands and a clamp meter at an open three-phase electrical panel" loading="lazy" /><img data-slide="hvac-mechanical" src="images/rooftop-hvac.jpg?h=fc9ba601" width="1344" height="756" alt="Packaged rooftop HVAC units on a flat commercial roof, one with its service panel open" loading="lazy" /><img data-slide="plumbing" src="images/mechanical-room.jpg?h=182ee77a" width="1344" height="756" alt="Boiler, water heaters and insulated piping in a commercial mechanical room" loading="lazy" /><img data-slide="security-life-safety" src="images/access-control-vestibule.jpg?h=aa64b85f" width="1344" height="756" alt="Apartment building entrance with a card-reader access-control panel and a dome camera" loading="lazy" /><img data-slide="roofing-exterior" src="images/roof-coating.jpg?h=41a65b04" width="1344" height="756" alt="Flat commercial roof half recoated in white, roller and bucket at the dividing line" loading="lazy" /><img data-slide="commercial-door-repair" src="images/loading-dock-doors.jpg?h=d3494918" width="1344" height="756" alt="Four overhead loading-dock doors on a warehouse, one raised" loading="lazy" /><img data-slide="general-contracting" src="images/office-buildout.jpg?h=112db27b" width="1344" height="756" alt="Office tenant build-out in progress with new framing and drywall" loading="lazy" /></div></div>
+<section class="explode" id="services" aria-labelledby="explode-h" data-explode style="--ar:800/1174">
+  <div class="explode__pin">
+    <div class="explode__copy">
+      <h2 id="explode-h">What we do</h2>
+      <p class="band__lede">Every system in a commercial building, one contractor. Scroll to take the building apart.</p>
+      <ol class="explode__list"><li data-layer="0" class="is-on"><h3>The roof</h3><p>Membrane, coatings, drains and parapets, and the rooftop units that sit on them.</p><p class="explode__links"><a href="services/roofing-exterior/">Roofing and exterior</a>, <a href="services/hvac-mechanical/">HVAC, mechanical and refrigeration</a></p></li><li data-layer="1"><h3>Above the ceiling</h3><p>Ducts, sprinkler and water lines, conduit and panels: the systems tenants never see until one fails.</p><p class="explode__links"><a href="services/hvac-mechanical/">HVAC, mechanical and refrigeration</a>, <a href="services/plumbing/">Commercial plumbing</a>, <a href="services/electrical/">Commercial electrical</a></p></li><li data-layer="2"><h3>The envelope</h3><p>Dock and storefront doors, closers and operators, cameras and card readers, facade and sealants.</p><p class="explode__links"><a href="services/commercial-door-repair/">Overhead and commercial doors</a>, <a href="services/security-life-safety/">Security and life safety</a>, <a href="services/roofing-exterior/">Roofing and exterior</a></p></li><li data-layer="3"><h3>Inside</h3><p>Steel, framing, drywall and finishes for tenant turns, and repairs after fire, water or vehicle damage.</p><p class="explode__links"><a href="services/general-contracting/">General contracting and build-outs</a>, <a href="services/electrical/">Commercial electrical</a></p></li><li data-layer="4"><h3>Ground and site</h3><p>Sewer and water lines, backflow devices, the electrical service and transformer, lot lighting and bollards.</p><p class="explode__links"><a href="services/plumbing/">Commercial plumbing</a>, <a href="services/electrical/">Commercial electrical</a></p></li></ol>
+      <p class="explode__all"><a href="services/">All seven trades</a></p>
+    </div>
+    <div class="explode__stage">
+      <div class="explode__stack"><a class="explode__plate" data-plate="0" href="services/roofing-exterior/" style="--x:14.500%;--y:0.000%;--w:71.000%;--h:20.613%;--shift:51.193%;--z:5" aria-label="The roof: Roofing and exterior"><img src="images/explode/layer-1.png?h=f835f9a8" width="568" height="242" alt="" loading="lazy" decoding="async" /></a><a class="explode__plate" data-plate="1" href="services/hvac-mechanical/" style="--x:15.000%;--y:17.376%;--w:69.875%;--h:20.869%;--shift:35.945%;--z:4" aria-label="Above the ceiling: HVAC, mechanical and refrigeration"><img src="images/explode/layer-2.png?h=ccb28210" width="559" height="245" alt="" loading="lazy" decoding="async" /></a><a class="explode__plate" data-plate="2" href="services/commercial-door-repair/" style="--x:14.500%;--y:30.835%;--w:71.000%;--h:28.876%;--shift:24.191%;--z:3" aria-label="The envelope: Overhead and commercial doors"><img src="images/explode/layer-3.png?h=1c546a9d" width="568" height="339" alt="" loading="lazy" decoding="async" /></a><a class="explode__plate" data-plate="3" href="services/general-contracting/" style="--x:14.875%;--y:50.256%;--w:70.250%;--h:28.024%;--shift:5.707%;--z:2" aria-label="Inside: General contracting and build-outs"><img src="images/explode/layer-4.png?h=f6a62da2" width="562" height="329" alt="" loading="lazy" decoding="async" /></a><a class="explode__plate" data-plate="4" href="services/plumbing/" style="--x:0.000%;--y:67.462%;--w:100.000%;--h:32.538%;--shift:0.000%;--z:1" aria-label="Ground and site: Commercial plumbing"><img src="images/explode/layer-5.png?h=42ad00b1" width="800" height="382" alt="" loading="lazy" decoding="async" /></a></div>
+    </div>
   </div>
-  <aside class="notdo"><h3>What we don't do</h3><p>Landscaping, snow plowing, janitorial and porter services. Keep your current people for those; we'll handle everything else in the building.</p></aside>
 </section>
 
 <section class="band band--props" aria-labelledby="properties-h">
@@ -139,7 +121,7 @@
 <section class="why" aria-labelledby="why-h">
   <div class="why__grid">
     <figure class="why__photo">
-      <img src="images/owner_headshot.jpg?h=cf78344d" width="864" height="1152" alt="The owner of Commercial Facility Services" loading="lazy" />
+      <img src="images/owner_headshot.jpg?h=1ed8c1c3" width="864" height="1152" alt="The owner of Commercial Facility Services" loading="lazy" />
       <figcaption>The owner. The person who picks up.</figcaption>
     </figure>
     <div>

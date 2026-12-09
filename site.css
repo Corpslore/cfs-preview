@@ -484,3 +484,45 @@ mark.todo {
 .band--safety h2 { font-size: 1.35rem; }
 .band--safety li { font-weight: 500; }
 .spec + p .btn, .band .btn + .btn { margin-left: 8px; }
+
+/* exploded building: the "what we do" section (2026-12-09) */
+.explode { --p: 0; position: relative; height: 420vh; border-top: 2px solid var(--ink); background: var(--white); }
+.explode__pin { position: sticky; top: var(--top-h, 72px); height: calc(100vh - var(--top-h, 72px)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding: 32px 5vw 24px; box-sizing: border-box; overflow: hidden; }
+.explode__copy { align-self: center; min-width: 0; }
+.explode__copy h2 { margin-top: 0; }
+.explode__list { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: layer; }
+.explode__list li { counter-increment: layer; padding: 8px 0 8px 18px; border-left: 3px solid var(--concrete-deep); opacity: 0.5; transition: opacity 0.35s, border-color 0.35s; }
+.explode__list li.is-on { opacity: 1; border-color: var(--amber); }
+.explode__list h3 { margin: 0; font-size: 1.05rem; }
+.explode__list p { margin: 4px 0 0; font-size: 0.92rem; max-width: 42ch; }
+/* on the pinned desktop layout only the separating layer shows its text, so the list fits beside the stack */
+.explode__list li:not(.is-on) p { display: none; }
+.explode__links { font-weight: 600; }
+.explode__links a { color: var(--blueprint); text-decoration-color: color-mix(in srgb, var(--blueprint) 40%, transparent); }
+.explode__all { margin-top: 1.25rem; font-weight: 600; }
+.explode__stage { position: relative; min-width: 0; display: grid; place-items: center; }
+.explode__stack { position: relative; aspect-ratio: var(--ar); height: min(100%, 86vh); max-width: 100%; }
+.explode__plate { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); z-index: var(--z); display: block;
+  will-change: transform; transition: opacity 0.35s, filter 0.35s;
+  /* --shift and --h are both % of the stack height; translateY % is of the plate's own height */
+  transform: translateY(calc(var(--shift) / var(--h) * (1 - var(--p)) * 100%)); }
+.explode__plate img { width: 100%; height: 100%; display: block; }
+.explode__plate:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+@media (hover: hover) { .explode[data-focus]:not([data-focus=""]) .explode__plate { opacity: 0.3; filter: saturate(0.4); } }
+.explode[data-focus="0"] [data-plate="0"], .explode[data-focus="1"] [data-plate="1"], .explode[data-focus="2"] [data-plate="2"],
+.explode[data-focus="3"] [data-plate="3"], .explode[data-focus="4"] [data-plate="4"] { opacity: 1; filter: none; }
+.explode[data-focus="0"] [data-layer="0"], .explode[data-focus="1"] [data-layer="1"], .explode[data-focus="2"] [data-layer="2"],
+.explode[data-focus="3"] [data-layer="3"], .explode[data-focus="4"] [data-layer="4"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .explode { height: auto; }
+  .explode__pin { position: static; height: auto; }
+  .explode__plate { transition: none; }
+}
+@media (max-width: 900px) {
+  .explode { height: auto; --p: 1 !important; }
+  .explode__pin { position: static; height: auto; grid-template-columns: 1fr; gap: 20px; overflow: visible; }
+  .explode__stage { order: -1; }
+  .explode__stack { height: auto; width: min(100%, 420px); margin: 0 auto; }
+  .explode__list li { opacity: 1; }
+  .explode__list li:not(.is-on) p { display: block; }
+}
