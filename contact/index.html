@@ -13,10 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../site.css?v=8" />
+<link rel="stylesheet" href="../site.css?v=9" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["GeneralContractor", "LocalBusiness"], "name": "Commercial Facility Services LLC", "url": "https://www.commercialfacilitysrvs.com/", "image": "https://www.commercialfacilitysrvs.com/images/owner_headshot.jpg", "address": {"@type": "PostalAddress", "streetAddress": "1310 Egypt Rd, Unit 2", "addressLocality": "Oaks", "addressRegion": "PA", "postalCode": "19456", "addressCountry": "US"}, "areaServed": [{"@type": "State", "name": "Pennsylvania"}, {"@type": "State", "name": "New Jersey"}, {"@type": "State", "name": "Delaware"}], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "email": "sconnollycommfacilitysrvs@gmail.com", "telephone": "(610) 216-9649"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.commercialfacilitysrvs.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.commercialfacilitysrvs.com/contact/"}]}</script>
-
+<script defer src="../js/contact.js"></script>
 </head>
 <body>
 <p class="preview-bar">Preview build, not the live site. Outlined items are facts the owner still has to supply.</p>
@@ -50,32 +50,37 @@
   <div class="contact__details">
     <h1>Call, email or send the details</h1>
     <dl>
-      <dt>Phone</dt><dd>(610) 216-9649</dd>
+      <dt>Phone</dt><dd><a href="tel:6102169649">(610) 216-9649</a></dd>
       <dt>Email</dt><dd><a href="mailto:sconnollycommfacilitysrvs@gmail.com">sconnollycommfacilitysrvs@gmail.com</a></dd>
       <dt>Shop</dt><dd>1310 Egypt Rd, Unit 2<br>Oaks, PA 19456</dd>
       <dt>Hours</dt><dd>Open 24 hours</dd>
       <dt>Service area</dt><dd>Pennsylvania, New Jersey and Delaware</dd>
     </dl>
-    <p>Emergencies: call. The form is for everything that can wait until the next business hour.</p>
+    <p>Emergencies: call, any hour. The form is for everything that can wait.</p>
   </div>
-  <form class="contact__form" action="#" method="post" onsubmit="return false">
+  <form class="contact__form" action="#" method="post" onsubmit="return false" data-contact-form>
     <h2>Request service</h2>
     <label>Name <input type="text" name="name" autocomplete="name" required></label>
     <label>Company <input type="text" name="company" autocomplete="organization"></label>
     <label>Phone <input type="tel" name="phone" autocomplete="tel" required></label>
     <label>Email <input type="email" name="email" autocomplete="email"></label>
     <label>Property address <input type="text" name="address" autocomplete="street-address"></label>
-    <label>How urgent
-      <select name="urgency">
-        <option>Emergency, building at risk now</option>
-        <option>Within 24 to 48 hours</option>
-        <option>Scheduled, pick a date with us</option>
-        <option>Quote for a program or project</option>
+    <label>Number of buildings <input type="number" name="buildings" min="1" value="1" inputmode="numeric"></label>
+    <label>What you need
+      <select name="topic" data-topic>
+        <option value="repair">Repair within 24 to 48 hours</option>
+        <option value="scheduled">Scheduled work, pick a date with us</option>
+        <option value="program">Quote for a maintenance program or project</option>
+        <option value="onboarding">Vendor onboarding: send me the packet</option>
       </select>
     </label>
     <label>What's going on <textarea name="message" rows="4" required></textarea></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <input type="hidden" name="_subject" value="Website request: service">
     <button type="submit" class="btn btn--primary">Send to the owner</button>
-    <p class="contact__note">Form delivery is connected when the site goes live.</p>
+    <p class="contact__note">Form delivery is connected when the site goes live. Until then, call or email.</p>
+    <p class="contact__done" hidden>Sent. We call back <mark class="todo" title="Owner to supply">callback window</mark>. For anything urgent in the meantime, call <a href="tel:6102169649">(610) 216-9649</a>.</p>
+    <p class="contact__fail" hidden>That didn't send. Call <a href="tel:6102169649">(610) 216-9649</a> or email <a href="mailto:sconnollycommfacilitysrvs@gmail.com">sconnollycommfacilitysrvs@gmail.com</a>.</p>
   </form>
 </section>
 </main>
@@ -83,8 +88,8 @@
   <div class="foot__cols">
     <div>
       <p class="foot__name">Commercial Facility Services LLC</p>
-      <p>1310 Egypt Rd, Unit 2, Oaks, PA 19456<br>Phone: (610) 216-9649<br><a href="mailto:sconnollycommfacilitysrvs@gmail.com">sconnollycommfacilitysrvs@gmail.com</a><br>Open 24 hours</p>
-      <p>Insured: <mark class="todo" title="Owner to supply">limits</mark>. Licensed: <mark class="todo" title="Owner to supply">numbers</mark>.</p>
+      <p>1310 Egypt Rd, Unit 2, Oaks, PA 19456<br>Phone: <a href="tel:6102169649">(610) 216-9649</a><br><a href="mailto:sconnollycommfacilitysrvs@gmail.com">sconnollycommfacilitysrvs@gmail.com</a><br>Open 24 hours</p>
+      <p>Insured: <mark class="todo" title="Owner to supply">insurance limits</mark>.</p><p>Licensed: <mark class="todo" title="Owner to supply">license and registration numbers</mark>.</p>
     </div>
     <div>
       <p class="foot__h">Services</p><p><a href="../services/electrical/">Commercial electrical</a> · <a href="../services/hvac-mechanical/">HVAC, mechanical and refrigeration</a> · <a href="../services/plumbing/">Commercial plumbing</a> · <a href="../services/security-life-safety/">Security and life safety</a> · <a href="../services/roofing-exterior/">Roofing and exterior</a> · <a href="../services/commercial-door-repair/">Overhead and commercial doors</a> · <a href="../services/general-contracting/">General contracting and build-outs</a></p>
