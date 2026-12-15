@@ -478,7 +478,8 @@ mark.todo {
 /* contact form states and the emergency safety band (panel fixes, 2026-12-09) */
 .contact__done, .contact__fail { margin: 0; padding: 14px 16px; border: 2px solid var(--ink); font-weight: 600; }
 .contact__done { background: var(--concrete); }
-.contact__fail { background: #fff; border-color: var(--amber); }
+.contact__fail, .contact__urgent { background: #fff; border-color: var(--amber); }
+.contact__urgent { margin: 0; padding: 14px 16px; border: 2px solid var(--amber); font-weight: 600; }
 .contact__done:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
 .band--safety { border-left: 6px solid var(--amber); }
 .band--safety h2 { font-size: 1.35rem; }

@@ -13,7 +13,17 @@
   function setSubject() {
     if (subject && select) subject.value = 'Website request: ' + select.options[select.selectedIndex].text;
   }
-  if (select) { select.addEventListener('change', setSubject); setSubject(); }
+  var urgent = form.querySelector('.contact__urgent');
+  var sendButton = form.querySelector('button[type="submit"]');
+  function emergencyMode() {
+    var on = select && select.value === 'emergency';
+    if (urgent) urgent.hidden = !on;
+    if (sendButton) sendButton.hidden = on;
+    Array.prototype.forEach.call(form.querySelectorAll('label'), function (el) {
+      if (!el.querySelector('[data-topic]')) el.hidden = on;
+    });
+  }
+  if (select) { select.addEventListener('change', function () { setSubject(); emergencyMode(); }); setSubject(); emergencyMode(); }
 
   var action = form.getAttribute('action') || '#';
   if (action === '#') return;   // not connected yet; the on-page note says so
@@ -38,7 +48,7 @@
       })
       .catch(function () {
         button.disabled = false;
-        button.textContent = 'Send to the owner';
+        button.textContent = 'Send';
         fail.hidden = false;
       });
   });
