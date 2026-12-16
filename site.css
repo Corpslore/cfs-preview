@@ -231,11 +231,13 @@ mark.todo {
 /* film hero: a full-bleed photograph, one entrance, a slow parallax, callouts on the real building */
 .hero--film { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); position: relative; padding: 0; gap: 0; align-items: stretch; min-height: calc(100vh - var(--top-h, 80px)); min-height: calc(100svh - var(--top-h, 80px)); background: var(--ink); color: var(--concrete); overflow: clip; background-image: none; }
 .hero__media { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; min-height: 60vh; }
-.hero__media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block;
+.hero__stack { position: absolute; inset: 0;
   transform: scale(calc(1.03 + var(--p, 0) * 0.14)) translateY(calc(var(--p, 0) * 7%));
-  transform-origin: 50% 40%; will-change: transform;
-}
+  transform-origin: 50% 40%; will-change: transform; }
+.hero__media > .hero__stack > img:not(.hero__van) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+/* the service van: a cut-out plate of the hero photo, placed by home.js in photo coordinates and driven in on load */
+.hero__van { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; pointer-events: none; opacity: 0; }
+.hero__van.is-placed { opacity: 1; }
 .hero__scrim { position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(21,32,43,0.45) 0%, rgba(21,32,43,0) 22%),
@@ -301,7 +303,7 @@ mark.todo {
 @keyframes up-in { from { translate: 0 26px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__media img { transform: none; }
+  .hero__stack { transform: none; }
   .hero--film h1 .line span, .hero--film .hero__lede, .hero--film .hero__actions, .hero--film .hero__promise { transition: none; translate: 0 0; opacity: 1; }
   .callout { transition: none; }
   .callout i { animation: none; }
