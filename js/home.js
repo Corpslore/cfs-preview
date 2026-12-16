@@ -35,39 +35,10 @@
     }
     placeCallouts();
 
-    // the van plate: same photo-to-pixel mapping as the callouts, then one drive-in
-    const van = media.querySelector(".hero__van");
-    let vanAnim = null, vanShown = false;
-    function vanPoses() {
-      const bw = media.clientWidth, bh = media.clientHeight;
-      const s = Math.max(bw / NW, bh / NH), rw = NW * s, rh = NH * s;
-      const ox = (bw - rw) * POS[0], oy = (bh - rh) * POS[1];
-      const ew = (+van.dataset.w) * rw, k = ew / (+van.getAttribute("width") || ew);
-      const ex = ox + (+van.dataset.x) * rw, ey = oy + (+van.dataset.y) * rh;   // plate top-left in media pixels
-      // it enters from off the right edge, a little higher in the lane, slightly further from the camera
-      const sx = ex + 0.62 * rw, sy = ey - 0.13 * rh;
-      return { start: `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) scale(${(k * 0.9).toFixed(4)})`,
-               end: `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px) scale(${k.toFixed(4)})` };
-    }
-    function parkVan() {   // final pose, no motion (resize, reduced motion, or after the drive)
-      if (!van) return;
-      if (vanAnim) { vanAnim.cancel(); vanAnim = null; }
-      van.style.transform = vanPoses().end; van.classList.add("is-placed");
-    }
-    function driveVan() {
-      if (!van || vanShown) return; vanShown = true;
-      if (reduced || !van.animate) { parkVan(); return; }
-      const p = vanPoses();
-      van.style.transform = p.start; van.classList.add("is-placed");
-      vanAnim = van.animate([{ transform: p.start }, { transform: p.end }],
-        { duration: 3600, delay: 500, easing: "cubic-bezier(0.3, 0.05, 0.1, 1)", fill: "forwards" });
-      vanAnim.onfinish = () => { vanAnim = null; van.style.transform = p.end; };
-    }
     let lastW = media.clientWidth, lastH = media.clientHeight;
     new ResizeObserver(() => {
       placeCallouts();
       const w = media.clientWidth, h = media.clientHeight;
-      if (vanShown && (w !== lastW || h !== lastH)) parkVan();   // a real resize, not the first callback
       lastW = w; lastH = h;
     }).observe(media);
 
@@ -76,7 +47,6 @@
       if (arrived) return; arrived = true;
       hero.classList.add("is-ready");
       callouts.forEach((c, i) => setTimeout(() => c.classList.add("is-shown"), reduced ? 0 : 1100 + i * 170));
-      if (van) { if (van.complete) driveVan(); else van.addEventListener("load", driveVan, { once: true }); }
     }
     if (img.complete) arrive(); else img.addEventListener("load", arrive, { once: true });
     setTimeout(arrive, 2500);   // never hold the headline for a slow image
