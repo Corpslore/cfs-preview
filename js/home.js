@@ -16,6 +16,13 @@
   if (hero) {
     const media = hero.querySelector(".hero__media");
     const img = media.querySelector("img");
+    // the van video: skip it on reduced motion or data saver, otherwise start it and let it hold its last frame
+    const video = media.querySelector(".hero__video");
+    if (video) {
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (reduced || saveData) video.remove();
+      else { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+    }
     const callouts = [...hero.querySelectorAll(".callout")];
     const NW = +img.getAttribute("width") || 1344, NH = +img.getAttribute("height") || 756;
     const POS = [0.5, 0.45];   // must match object-position in the stylesheet
