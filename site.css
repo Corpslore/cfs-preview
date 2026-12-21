@@ -410,6 +410,7 @@ mark.todo {
 .contact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .contact__form { display: grid; gap: 14px; background: var(--white); padding: 28px; border: 2px solid var(--ink); }
 .contact__form h2 { font-size: 1.4rem; }
+.contact__form--call { align-self: start; align-content: start; }
 .contact__form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
 .contact__form input, .contact__form textarea, .contact__form select {
   font: inherit; font-weight: 400; padding: 10px 12px;
