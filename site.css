@@ -273,6 +273,9 @@ mark.todo {
 .callout--flip::after { left: auto; right: 24px; }
 .callout--flip span { left: auto; right: 38px; }
 .callout:hover span { background: var(--amber); }
+/* HVAC sits on the same roofline as Plumbing: its label rides up into the sky so the two never crowd (Sean, 2026-12-28) */
+.callout--up::after, .callout--up.callout--flip::after { left: 13px; right: auto; top: -30px; width: 2px; height: 32px; }
+.callout--up span, .callout--up.callout--flip span { left: 14px; right: auto; top: -30px; translate: -50% -100%; }
 
 /* pinned trades: the list scrolls, the photograph stays and changes */
 .trades-scroll { background: var(--ink); color: var(--concrete); padding: var(--block) var(--gutter); }
@@ -447,7 +450,10 @@ mark.todo {
   .hero__media { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3; min-height: 0; }
   .hero__copy { grid-column: 1; grid-row: 2; padding: 28px var(--gutter) 40px; }
   .callout span, .callout::after { display: none; }
-  .callout.is-open span, .callout.is-open::after { display: block; }
+  /* phones: the tapped label opens below its dot, kept inside the photo, over the other dots */
+  .callout.is-open { z-index: 3; }
+  .callout.is-open span { display: block; left: 14px; right: auto; top: 36px; translate: calc(-50% + var(--shift, 0px)) 0; white-space: nowrap; }
+  .callout.is-open::after { display: block; left: 13px; right: auto; top: 26px; width: 2px; height: 10px; }
   .trades-scroll__grid { grid-template-columns: 1fr; }
   .trades-scroll__stage { display: none; }
   .trades-scroll__list li { min-height: 0; opacity: 1; padding: 22px 0 26px; }

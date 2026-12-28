@@ -62,8 +62,15 @@
     callouts.forEach(c => c.addEventListener("click", (e) => {
       if (wide.matches || c.classList.contains("is-open")) return;
       e.preventDefault();
-      callouts.forEach(o => o.classList.remove("is-open"));
+      callouts.forEach(o => { o.classList.remove("is-open"); o.style.removeProperty("--shift"); });
       c.classList.add("is-open");
+      // keep the opened label inside the photo
+      const span = c.querySelector("span"), m = media.getBoundingClientRect();
+      const r = span.getBoundingClientRect(), pad = 8;
+      let shift = 0;
+      if (r.right > m.right - pad) shift = (m.right - pad) - r.right;
+      if (r.left + shift < m.left + pad) shift = (m.left + pad) - r.left;
+      c.style.setProperty("--shift", shift.toFixed(1) + "px");
     }));
 
     if (!reduced) {
